@@ -1,8 +1,8 @@
-name: Build All Mods
+name: Build Controlify Key Bridge v1.2.0
 on: [push, workflow_dispatch]
 
 jobs:
-  build-keybridge-forge:
+  build-forge-1-20-1:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -10,7 +10,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Unpack KeyBridge Forge 1.20.1
+      - name: Unpack Forge 1.20.1
         run: |
           unzip -o controlifykeybridge-multi-source.zip
           mkdir -p forge-1.20.1/libs
@@ -18,15 +18,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.8'
-      - name: Build KeyBridge Forge 1.20.1
+      - name: Build Forge 1.20.1
         working-directory: forge-1.20.1
         run: gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: controlifykeybridge-forge-1.20.1-v1.1.2
+          name: controlifykeybridge-forge-1.20.1-v1.2.0
           path: forge-1.20.1/build/libs/*.jar
 
-  build-keybridge-neoforge:
+  build-neoforge-1-21-1:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,40 +34,15 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-      - name: Unpack KeyBridge NeoForge 1.21.1
+      - name: Unpack NeoForge 1.21.1
         run: unzip -o controlifykeybridge-multi-source.zip
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.10'
-      - name: Build KeyBridge NeoForge 1.21.1
+      - name: Build NeoForge 1.21.1
         working-directory: neoforge-1.21.1
         run: gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: controlifykeybridge-neoforge-1.21.1-v1.1.2
+          name: controlifykeybridge-neoforge-1.21.1-v1.2.0
           path: neoforge-1.21.1/build/libs/*.jar
-
-  build-cobblemon-controller:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-      - name: Unpack Cobblemon Controller
-        run: |
-          mkdir -p cobblemoncontroller
-          unzip -o cobblemon-controller-1.20.1-source.zip -d cobblemoncontroller
-          mkdir -p cobblemoncontroller/libs
-          cp controlify-forgified-2.1.9-mc1.20.1-forge.jar cobblemoncontroller/libs/
-      - uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.8'
-      - name: Build Cobblemon Controller
-        working-directory: cobblemoncontroller
-        run: gradle build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cobblemon-controller-forge-1.20.1
-          path: cobblemoncontroller/build/libs/*.jar
